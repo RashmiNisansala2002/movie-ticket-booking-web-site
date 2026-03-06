@@ -1,0 +1,82 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 60px;
+  background: linear-gradient(to bottom, rgba(13,11,8,0.95) 0%, transparent 100%);
+  transition: background 0.4s, border-color 0.4s;
+}
+.scrolled {
+  background: rgba(13,11,8,0.97);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.logo {
+  font-family: var(--font-accent);
+  font-size: 2rem; letter-spacing: 0.12em;
+  color: var(--white);
+}
+.logoAccent { color: var(--red); }
+
+.links {
+  display: flex; gap: 36px; list-style: none;
+  font-family: var(--font-body);
+  font-size: 1rem; letter-spacing: 0.06em;
+}
+.link {
+  color: var(--off-white); text-decoration: none;
+  position: relative; transition: color 0.25s;
+}
+.link::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.3s;
+}
+.link:hover { color: var(--gold); }
+.link:hover::after { width: 100%; }
+
+.actions { display: flex; align-items: center; gap: 12px; }
+
+.btnBook {
+  font-family: var(--font-accent); letter-spacing: 0.1em;
+  padding: 10px 26px; font-size: 0.85rem;
+  background: var(--red); color: #fff;
+  border: none;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.25s, transform 0.2s;
+}
+.btnBook:hover { background: var(--red-dark); transform: scale(1.04); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); transition: background 0.2s;
+}
+.hamburger:hover span { background: var(--gold); }
+
+.mobileMenu {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: rgba(13,11,8,0.98);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 30px 30px;
+  display: flex; flex-direction: column; gap: 16px;
+  animation: fadeDown 0.25s ease;
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobileLink {
+  font-family: var(--font-body); font-size: 1.1rem;
+  color: var(--off-white); letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.mobileLink:hover { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .links { display: none; }
+  .hamburger { display: flex; }
+}
